@@ -1,0 +1,68 @@
+.footer {
+  background: var(--color-black);
+  color: var(--color-linen);
+  padding-block: var(--space-6);
+}
+
+.inner {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: center;
+  text-align: center;
+}
+
+.logo {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.brand {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.3rem;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-5);
+  list-style: none;
+  padding: 0;
+}
+
+.links a {
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.links a:hover {
+  color: var(--color-sand);
+  text-decoration: underline;
+}
+
+.copy {
+  font-size: 0.8rem;
+  color: var(--color-sand);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+.actions :global(.btn--outline) {
+  color: var(--color-sand);
+  border-color: var(--color-sand);
+}
+
+.actions :global(.btn--outline):hover {
+  background: var(--color-sand);
+  color: var(--color-black);
+}
