@@ -9,6 +9,7 @@ function Hero() {
           <h1>
             Accesorios <em>hechos a mano</em> con piedras naturales
           </h1>
+          <p className={styles.motto}>Donde el arte y la esencia natural se encuentran.</p>
           <p className={styles.lead}>
             Collares, straps, llaveros y pulseras armados pieza por pieza, con
             escallas de piedras que acompañan tu día. Elegí el que más te

@@ -1,5 +1,6 @@
 import { getCategoryById, getStoneById } from '../../data/index.js'
 import { formatPrice } from '../../utils/format.js'
+import FavoriteButton from '../FavoriteButton/FavoriteButton.jsx'
 import styles from './ProductCard.module.css'
 
 function ProductCard({ product, onOpen }) {
@@ -18,6 +19,7 @@ function ProductCard({ product, onOpen }) {
           decoding="async"
           className={styles.image}
         />
+        <FavoriteButton product={product} className={styles.fav} />
       </div>
       <div className={styles.body}>
         <span className="eyebrow">{category?.name}</span>

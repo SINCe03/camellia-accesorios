@@ -1,15 +1,19 @@
 import { useState } from 'react'
+import { useFavorites } from '../../hooks/useFavorites.js'
 import styles from './Header.module.css'
 
 const links = [
   { href: '#catalogo', label: 'Catálogo' },
+  { href: '#quiz', label: 'Tu piedra' },
   { href: '#piedras', label: 'Piedras' },
+  { href: '#faq', label: 'Cuidados' },
   { href: '#contacto', label: 'Contacto' },
 ]
 
 function Header() {
   const [open, setOpen] = useState(false)
   const close = () => setOpen(false)
+  const { count, openDrawer } = useFavorites()
 
   return (
     <header className={styles.header}>
@@ -28,17 +32,6 @@ function Header() {
           </span>
         </a>
 
-        <button
-          type="button"
-          className={styles.toggle}
-          aria-expanded={open}
-          aria-controls="menu-principal"
-          onClick={() => setOpen((o) => !o)}
-        >
-          <span className="sr-only">{open ? 'Cerrar menú' : 'Abrir menú'}</span>
-          <span className={`${styles.burger} ${open ? styles.burgerOpen : ''}`} aria-hidden="true" />
-        </button>
-
         <nav
           id="menu-principal"
           aria-label="Principal"
@@ -54,6 +47,29 @@ function Header() {
             ))}
           </ul>
         </nav>
+        <div className={styles.actions}>
+          <button
+            type="button"
+            className={styles.fav}
+            aria-label={`Lista de consulta, ${count} ${count === 1 ? 'pieza' : 'piezas'}`}
+            onClick={() => {
+              close()
+              openDrawer()
+            }}
+          >
+            <span aria-hidden="true">♡ {count}</span>
+          </button>
+          <button
+            type="button"
+            className={styles.toggle}
+            aria-expanded={open}
+            aria-controls="menu-principal"
+            onClick={() => setOpen((o) => !o)}
+          >
+            <span className="sr-only">{open ? 'Cerrar menú' : 'Abrir menú'}</span>
+            <span className={`${styles.burger} ${open ? styles.burgerOpen : ''}`} aria-hidden="true" />
+          </button>
+        </div>
       </div>
     </header>
   )

@@ -1,0 +1,40 @@
+.fab {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--color-black);
+  color: #fffdf9;
+  box-shadow: var(--shadow-soft);
+}
+
+.fab:hover {
+  background: var(--color-amber-dark);
+}
+
+.fab:focus-visible {
+  outline: 2px solid var(--color-amber);
+  outline-offset: 3px;
+}
+
+@media (min-width: 1024px) {
+  .fab {
+    width: 48px;
+    height: 48px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fab {
+    transition: background 0.25s, transform 0.25s;
+  }
+
+  .fab:hover {
+    transform: translateY(-2px);
+  }
+}

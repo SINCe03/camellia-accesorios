@@ -113,3 +113,10 @@
     padding: var(--space-6);
   }
 }
+
+.fav {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  z-index: 2;
+}

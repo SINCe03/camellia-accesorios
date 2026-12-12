@@ -2,14 +2,14 @@ import { useMemo, useState } from 'react'
 import { getCategories, getProducts } from '../../data/index.js'
 import CategoryFilter from '../CategoryFilter/CategoryFilter.jsx'
 import ProductCard from '../ProductCard/ProductCard.jsx'
-import ProductModal from '../ProductModal/ProductModal.jsx'
+import { useProductModal } from '../../hooks/useProductModal.js'
 import styles from './Catalog.module.css'
 
 function Catalog() {
   const categories = getCategories()
   const products = getProducts()
   const [selectedCategory, setSelectedCategory] = useState('todos')
-  const [selectedProduct, setSelectedProduct] = useState(null)
+  const { openProduct } = useProductModal()
 
   const visible = useMemo(
     () =>
@@ -45,12 +45,10 @@ function Catalog() {
 
         <div className={styles.grid}>
           {visible.map((p) => (
-            <ProductCard key={p.id} product={p} onOpen={setSelectedProduct} />
+            <ProductCard key={p.id} product={p} onOpen={openProduct} />
           ))}
         </div>
       </div>
-
-      <ProductModal product={selectedProduct} onClose={() => setSelectedProduct(null)} />
     </section>
   )
 }

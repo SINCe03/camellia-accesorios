@@ -24,6 +24,18 @@
   font-size: 1.3rem;
 }
 
+.motto {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--color-sand);
+}
+
+.place {
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
 .links {
   display: flex;
   flex-wrap: wrap;
@@ -65,4 +77,10 @@
 .actions :global(.btn--outline):hover {
   background: var(--color-sand);
   color: var(--color-black);
+}
+
+@media (max-width: 1023px) {
+  .footer {
+    padding-bottom: calc(var(--space-6) + 72px);
+  }
 }

@@ -1,7 +1,8 @@
 import { useEffect, useRef } from 'react'
 import { getStoneById } from '../../data/index.js'
 import { formatPrice } from '../../utils/format.js'
-import { instagramUrl, productMessage, whatsappLink } from '../../config/contact.js'
+import FavoriteButton from '../FavoriteButton/FavoriteButton.jsx'
+import { hasWhatsapp, instagramUrl, productMessage, whatsappLink } from '../../config/contact.js'
 import styles from './ProductModal.module.css'
 
 function ProductModal({ product, onClose }) {
@@ -51,6 +52,7 @@ function ProductModal({ product, onClose }) {
           >
             ×
           </button>
+          <FavoriteButton product={shown} className={styles.fav} />
           <img
             src={shown.image}
             alt={`${shown.name}: ${shown.summary}`}
@@ -107,14 +109,16 @@ function ProductModal({ product, onClose }) {
             </p>
 
             <div className={styles.actions}>
-              <a
-                className="btn btn--whatsapp"
-                href={whatsappLink(productMessage(shown.name))}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Consultar por WhatsApp
-              </a>
+              {hasWhatsapp && (
+                <a
+                  className="btn btn--whatsapp"
+                  href={whatsappLink(productMessage(shown.name))}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Consultar por WhatsApp
+                </a>
+              )}
               <a
                 className="btn btn--outline"
                 href={instagramUrl}

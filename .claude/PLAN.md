@@ -1,115 +1,68 @@
 # Objetivo
-Web visual de una sola página (sin backend) para "CAMELLIA accesorios": catálogo de accesorios hechos a mano con escallas de piedras naturales, significado de las piedras y contacto por WhatsApp/Instagram. Español rioplatense ("vos"). `npm run build` debe funcionar (deploy en Vercel más adelante).
+Web de una sola página (sin backend) para "CAMELLIA accesorios". Fase 2: quiz de piedras, lista de consulta ♡, vista previa al compartir, cuidados/FAQ y botón flotante de Instagram. Sin dependencias nuevas; `npm run build` y `npm run lint` deben pasar.
 
-# Decisiones
-- **Sin router**: una sola página con secciones y anclas (`#catalogo`, `#piedras`, `#contacto`). El detalle de producto es un modal con el `<dialog>` nativo (`showModal()`: Esc, foco atrapado y backdrop vienen gratis). No agregamos dependencias.
-- **Estilos**: tokens globales en `src/index.css` (variables CSS) y un **CSS Module** por componente (`Componente.module.css`). Mobile-first: estilos base para celular y `@media (min-width: 640px)` / `(min-width: 1024px)`.
-- **Datos separados de la UI** (para migrar a Supabase después): `src/data/*.js` exportan arrays planos con forma de filas de tabla (ids string, sin JSX ni imports de imágenes). Las imágenes se referencian por ruta pública (`/images/...`). Los componentes solo leen los datos a través de `src/data/index.js` (`getProducts()`, `getStones()`, `getCategories()`) para que después ese archivo sea el único que cambie a llamadas de Supabase.
-- **Precio**: `price: null` → la UI muestra "Consultar precio". Si en el futuro es número, formatear con `Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS' })`.
-- **Contacto**: `src/config/contact.js` con placeholders `WHATSAPP_NUMBER = ''` (TODO) e `INSTAGRAM_USER = 'camellia.accesorios'` (TODO, placeholder). Helper `whatsappLink(mensaje)` → `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(mensaje)}`. Mensaje por producto: `Hola! Me interesa el ${nombre}. ¿Me pasás el precio?`.
-- **Tipografías** (Google Fonts vía `<link>` en `index.html`, con `preconnect` y `display=swap`): *Cormorant Garamond* (títulos, 400/500/600 + itálica 400/500) y *Jost* (texto, 300/400/500).
-- **Paleta** (tokens en `:root`):
-  - `--color-bg: #F7F2EA` (crema), `--color-surface: #FFFDF9`, `--color-linen: #EDE4D6` (lino), `--color-sand: #D8C6A8`
-  - `--color-ink: #2E2622` (texto), `--color-ink-soft: #6B5E55`, `--color-black: #15110F` (negro del logo)
-  - `--color-amber: #B07D3A` (ámbar/dorado del amonite, acentos y botones), `--color-amber-dark: #8C6128`
-  - Pasteles para chips de piedras/categorías: `--pastel-rosa: #EBCFCB`, `--pastel-lavanda: #D6C8E3`, `--pastel-celeste: #C9DFE2`, `--pastel-salvia: #CFD7C1`, `--pastel-miel: #EED9B0`
-  - También: `--font-serif`, `--font-sans`, `--radius: 14px`, `--shadow-soft`, `--space-1..8`, `--container: 1120px`.
-- **Imágenes**: ~300 KB c/u, aceptable por ahora. Usar `loading="lazy"`, `decoding="async"`, `alt` descriptivo y `aspect-ratio` fijo (4/5) con `object-fit: cover` en las cards. El logo solo arriba con `loading="eager"`.
-- **Piedras**: hay 6 con significado e imagen (`stones.js`). Otros materiales (hematita, aventurina, perlas, cristal craquelado) van como texto libre en `materials` del producto, no en `stones`.
+# Fase 1 (hecha)
+- Vite + React 19, sin router: secciones con anclas (`#top`, `#catalogo`, `#piedras`, `#contacto`), CSS Modules por componente, tokens en `src/index.css` (paleta crema/lino/ámbar, pasteles, `--font-serif`/`--font-sans`, `--space-*`, `--radius`, `--shadow-soft`), mobile-first.
+- Datos planos en `src/data/*.js` (18 productos, 6 piedras, 5 categorías) leídos solo vía `src/data/index.js` (preparado para Supabase). `price: null` → "Consultar precio".
+- Componentes: Header (sticky, z-index 50, menú mobile), Hero, HandmadeValues, Catalog + CategoryFilter + ProductCard, ProductModal (`<dialog>` nativo con `showModal()`), Stones/StoneCard, Contact, Footer. Contacto en `src/config/contact.js` (`INSTAGRAM_USER = 'camelliaa444'`, `WHATSAPP_NUMBER = ''` TODO).
+- Publicada en Vercel: https://camellia-accesorios.vercel.app. Pendiente de fase 1: revisión visual a 360/768/1280px.
 
-## Modelo de datos
-```js
-// src/data/categories.js
-{ id: 'collares', name: 'Collares', description: '...' } // ids: collares, straps, llaveros, pulseras, recuerdos
+# Fase 2
 
-// src/data/stones.js  (ids = nombre de archivo en /images/info)
-{ id: 'lapislazuli', name: 'Lapislázuli', tagline: 'Sabiduría y verdad', meaning: '<texto de la dueña>', image: '/images/info/lapislazuli.jpg', color: 'var(--pastel-celeste)' }
+## Datos de la marca (del Instagram @camelliaa444, nombre visible "camelliaccesorios")
+- Lema: "Donde el arte y la esencia natural se encuentran." · "Hechos a mano".
+- Ubicación: **Campo Quijano, Salta** (Argentina).
+- Pedidos y encargos **por MD de Instagram**. Hacen **piezas personalizadas**. Destacados: Straps, Stock, Collares, Personalizados.
+- NO inventar precios, envíos, tiempos ni formas de pago.
 
-// src/data/products.js
-{
-  id: 'collar-amatista',            // = nombre de archivo
-  name: 'Collar Amatista',
-  category: 'collares',
-  stones: ['amatista'],             // ids de stones.js (puede ser [])
-  materials: ['Dije estrella de mar plateado'],
-  summary: 'Una línea para la card',
-  description: '2–3 frases para el modal',
-  image: '/images/productos/collar-amatista.jpg',
-  price: null,
-  featured: false,
-}
-```
-Textos de significado (copiar literal en `meaning`):
-- Lapislázuli: "Piedra de la sabiduría y la verdad. Estimula la mente, promueve la comunicación clara y fortalece la intuición. Ayuda a controlar los nervios y a sentirnos seguros y protegidos."
-- Coral rojo: "Piedra de la revitalización, la fuerza y la protección. Renueva la energía vital, ayuda a encontrar la fuerza interior y desvía las energías negativas del ambiente."
-- Ojo de tigre: "Piedra de la protección, la percepción y el equilibrio. Protege la energía, limpia las vibraciones negativas y ayuda a resolver situaciones removiendo obstáculos."
-- Cuarzo rosa: "Piedra del amor, la calma interior y el perdón. Ayuda a encontrar la paz interior, la aceptación y el amor incondicional, incluido hacia nosotros mismos. Ayuda al amor propio y libera emociones no expresadas."
-- Amatista: "Transforma la energía negativa en positiva purificando el ambiente. Equilibra el estado de ánimo, relaja; es un tranquilizante natural y mejora la intuición."
-- Citrino: "Piedra de la prosperidad, el éxito y la energía vital. Ayuda a canalizar y enfocar los deseos, fomentar la alegría y energizar cuerpo y mente."
+## Decisiones
+- **Modal de producto global**: hoy `ProductModal` vive dentro de `Catalog`. Como el quiz y otras secciones también lo abren, se sube a un contexto: `ProductModalProvider` renderiza un único `<ProductModal>` y expone `openProduct(product, openerEl)`; al cerrar devuelve el foco a `openerEl`. `Catalog` deja de tener `selectedProduct`.
+- **Favoritos ("Lista de consulta")**: `FavoritesProvider` con estado = array de ids de producto, persistido en `localStorage` clave `camellia:consulta` (lectura con `try/catch`, descartar ids que no existan en `getProducts()`). API del hook `useFavorites()`: `{ ids, items, count, has(id), toggle(id), remove(id), clear(), isOpen, openDrawer(), closeDrawer() }`. `items` = productos completos en el orden en que se agregaron.
+- **Archivos de contexto separados** para que pase `react/only-export-components`: `src/context/<X>Context.js` (solo `createContext`), `src/context/<X>Provider.jsx` (componente), `src/hooks/use<X>.js` (hook con error si falta el provider).
+- **Drawer = `<dialog>` con `showModal()`** anclado a la derecha (top layer: foco atrapado, Esc, backdrop gratis; mismo patrón que ProductModal, con click en backdrop para cerrar y bloqueo de scroll). Animación de entrada solo dentro de `@media (prefers-reduced-motion: no-preference)`.
+- **Toast**: componente `Toast` con `role="status"` / `aria-live="polite"`, se oculta a los ~3 s. Como el drawer está en el top layer, el toast se renderiza **dentro del `<dialog>` del drawer** (si no, quedaría tapado).
+- **Instagram no precarga texto**: el botón "Consultar por Instagram" es un `<a href={instagramUrl} target="_blank" rel="noopener noreferrer">` cuyo `onClick` copia el mensaje (sin `preventDefault`, sin `await` antes de navegar, así no lo bloquea el bloqueador de popups) y muestra el toast "Mensaje copiado, pegalo en el chat". Copia con `navigator.clipboard.writeText` y fallback `textarea` + `document.execCommand('copy')` en `src/utils/clipboard.js`.
+- **WhatsApp condicional**: `export const hasWhatsapp = WHATSAPP_NUMBER.trim() !== ''` en `src/config/contact.js`. Todos los botones de WhatsApp del sitio (modal, contacto, footer, drawer) se muestran solo si `hasWhatsapp`. Instagram pasa a ser el canal principal ("Encargo por MD").
+- **Mensaje de consulta** (helper en `contact.js`): `consultaMessage(items)` →
+  `Hola! Quiero consultar por estas piezas de CAMELLIA:\n- Collar Amatista\n- Strap Cuarzo Rosa\n¿Me pasás precios y disponibilidad?`
+- **Quiz con datos** en `src/data/quiz.js` (nada de mapeo en el componente):
+  - `intentions`: `{ id, label, stoneId }` → amor/amor propio → `cuarzo-rosa`; protección → `ojo-de-tigre`; calma/ansiedad → `amatista`; prosperidad/éxito → `citrino`; energía/fuerza → `coral-rojo`; intuición/claridad → `lapislazuli`.
+  - `questions` (3): P1 "¿Qué estás buscando en este momento?" (6 opciones, una por intención, peso 2); P2 "¿Cómo te sentís últimamente?" (opciones cortas tipo "Con muchas cosas en la cabeza" → calma, "Sin energía" → energía, "Con ganas de empezar algo nuevo" → prosperidad, etc., peso 1, cada opción con `intentionId`); P3 "¿Cómo te gusta llevarla?" (collar / strap para el celu / pulsera / me da igual → `category` o `null`, no suma puntos, solo ordena las piezas mostrando primero esa categoría).
+  - Resultado: sumar pesos por intención; empate → gana la de P1. Piedra = `getStoneById(intention.stoneId)`; piezas = `getProductsByStone(stoneId)` (todas tienen al menos 1).
+- **Quiz UI**: una pregunta por pantalla, opciones como `<fieldset>` + `<legend>` con radios estilizados (teclado nativo), botones "Atrás"/"Siguiente", indicador "Pregunta 1 de 3". Al mostrar resultado, mover el foco al título del resultado (`tabIndex={-1}`). Botón "Volver a empezar". Cada pieza del resultado: miniatura + nombre + botón "Ver pieza" → `openProduct(product, e.currentTarget)`.
+- **Nav** (Header y Footer): Catálogo · Tu piedra (`#quiz`) · Piedras · Cuidados (`#faq`) · Contacto. Orden en `App`: Hero, HandmadeValues, Catalog, Quiz, Stones, Care, Contact.
+- **Capas**: Header z 50; botón flotante z 40, `position: fixed` abajo a la derecha con `env(safe-area-inset-bottom)`; ProductModal y drawer están en top layer (los tapan solos). El contador ♡ va en el header, no compite con el flotante. Footer con `padding-bottom` extra en mobile para que el flotante no tape el último link.
+- **OG image**: `public/og-image.jpg` 1200x630 generada con **ffmpeg** (ya instalado en la máquina, no es dependencia del proyecto): fondo crema `#F7F2EA` + logo centrado. Si ffmpeg falla, usar `/images/productos/strap-cuarzo-rosa-mono.jpg` como `og:image` y anotarlo.
 
-Productos (18, id = archivo; categoría; piedras; materiales):
-| id | categoría | stones | materiales |
-|---|---|---|---|
-| collar-amatista | collares | amatista | dije estrella de mar plateado |
-| collar-citrino | collares | citrino | dije sol con cara plateado |
-| collar-coral-rojo | collares | coral-rojo | dije estrella de mar plateado |
-| collar-cuarzo-rosa | collares | cuarzo-rosa | dije estrella de mar plateado |
-| collar-hematita-sol | collares | — | escallas negras (hematita/obsidiana), dije sol espiral |
-| collar-lapislazuli | collares | lapislazuli | dije espiral grande plateado |
-| collar-ojo-de-tigre | collares | ojo-de-tigre | dije sol con cara plateado |
-| strap-coral-perlas | straps | coral-rojo | perlas, dije mariposa |
-| strap-cuarzo-rosa | straps | cuarzo-rosa | — |
-| strap-cuarzo-rosa-mono | straps | cuarzo-rosa | corazones, estrella y moño plateados |
-| strap-llavero-gatito | straps | — | cristal craquelado, perlas rosas, moño de perlas, gatito de cristal |
-| strap-mar-celeste | straps | — | cuentas craqueladas aqua, corazones, estrella de mar |
-| strap-perlas-estrellas | straps | — | perlas crema/rosadas, estrellas, corazón plateado |
-| straps-ojo-tigre-amatista | straps | ojo-de-tigre, amatista | dos straps de escallas |
-| llavero-bun | llaveros | — | moño de cristales craquelados, corazón de cristal, gamuza bordó |
-| llavero-mar | llaveros | — | cuentas aqua, caracola, estrella de mar, aventurina |
-| pulseras-escallas | pulseras | amatista, cuarzo-rosa | aventurina, perla |
-| llaveros-denarios | recuerdos | — | perlas, cruz con imagen religiosa, corazoncitos, aro dorado |
+# Tareas fase 2
 
-## Estructura de componentes
-```
-src/
-  main.jsx, App.jsx, index.css (reset + tokens + utilidades: .container, .section, .btn, .btn--outline, .eyebrow)
-  config/contact.js
-  data/categories.js, stones.js, products.js, index.js
-  utils/format.js            // formatPrice(price) -> 'Consultar precio' | '$ 12.000'
-  components/
-    Header/        logo (círculo 44px) + nav (Catálogo, Piedras, Contacto); menú hamburguesa en mobile; sticky con fondo crema translúcido
-    Hero/          fondo lino (gradiente/textura CSS), título serif itálica "Accesorios hechos a mano con piedras naturales", subtítulo, CTA "Ver catálogo" + imagen destacada (collar)
-    HandmadeValues/ "Hecho a mano": 3 items (Escallas de piedra natural / Gancho mosquetón / Hilo de tanza elástica) con ícono SVG inline simple
-    Catalog/       título + CategoryFilter (chips: Todos + 5 categorías, aria-pressed) + grilla de ProductCard (1 col → 2 → 3); estado selectedCategory y selectedProduct
-    ProductCard/   imagen 4/5, categoría (eyebrow), nombre serif, summary, chips de piedras, "Consultar precio", botón "Ver detalle" (toda la card es <button> o tiene botón accesible)
-    ProductModal/  <dialog>: imagen, nombre, descripción, piedras (con meaning corto/tagline + link a #piedras), materiales, nota fija "Escallas de piedra natural · mosquetón · tanza elástica", precio, botones WhatsApp e Instagram; cierra con Esc, botón ×, click en backdrop
-    Stones/        "Significado de las piedras": grilla de StoneCard (imagen info + nombre + tagline + meaning), id="piedras"
-    Contact/       texto ("¿Te gustó algo? Escribinos y armamos tu pedido"), botones WhatsApp / Instagram, id="contacto"
-    Footer/        logo chico, "CAMELLIA accesorios · Hecho a mano", links, año dinámico
-```
+**Paso 0 (secuencial, base compartida):**
+- [x] T10 [coder] Base: crear `src/context/{ProductModalContext.js,ProductModalProvider.jsx,FavoritesContext.js,FavoritesProvider.jsx}`, `src/hooks/{useProductModal.js,useFavorites.js}`; mover el render de `ProductModal` de `Catalog` al provider; envolver `App` con ambos providers; en `contact.js` agregar `hasWhatsapp` y `consultaMessage(items)`; crear stubs mínimos (devuelven `<section id=... >` con título) en `src/components/Quiz/Quiz.jsx` (`id="quiz"`), `src/components/Care/Care.jsx` (`id="faq"`), `src/components/FavoritesDrawer/FavoritesDrawer.jsx` (devuelve `null`), `src/components/FloatingInstagram/FloatingInstagram.jsx` (devuelve `null`), montados en `App.jsx`; links nuevos en Header y Footer. — archivos: `src/context/*`, `src/hooks/*`, `src/App.jsx`, `src/config/contact.js`, `src/components/Catalog/Catalog.jsx`, `src/components/Header/Header.jsx`, `src/components/Footer/Footer.jsx`, stubs nuevos — listo cuando: build y lint pasan; el modal abre/cierra desde el catálogo igual que antes y el foco vuelve a la card; el nav lleva a `#quiz` y `#faq`; `localStorage` sobrevive a un reload (probar `toggle` desde consola o un botón temporal que se quita).
 
-# Tareas
-- [x] T1 [helper] Limpiar template: borrar `src/assets/{hero.png,react.svg,vite.svg}`, `public/icons.svg`, vaciar `src/App.css` y borrarlo (y su import). En `index.html`: `lang="es"`, `<title>CAMELLIA accesorios · Hecho a mano</title>`, `<meta name="description">` en español, `<meta name="theme-color" content="#F7F2EA">`, favicon → `/images/brand/logo.jpg` (type image/jpeg), `<link>` de Google Fonts (Cormorant Garamond + Jost con preconnect). Borrar `public/favicon.svg`. — archivos: `index.html`, `src/App.jsx` (dejar un `App` mínimo que renderice `<main />`), `src/assets/`, `public/` — listo cuando: `npm run build` pasa y no quedan referencias a react.svg/vite.svg/hero.png/icons.svg (`grep`).
-- [x] T2 [coder] Datos: `src/data/categories.js`, `stones.js`, `products.js` (los 18 de la tabla, con `summary` y `description` cálidos en "vos", sin inventar precios ni medidas), `src/data/index.js` (getters síncronos + `getStoneById`, `getCategoryById`), `src/config/contact.js`, `src/utils/format.js`. — listo cuando: los 18 ids coinciden con archivos en `public/images/productos`, todo `stones[]` existe en `stones.js`, todas las categorías existen; textos de significado literales.
-- [x] T3 [coder] Estilos globales en `src/index.css`: reset breve, tokens (Decisiones), tipografía base (body Jost 16px/1.6, h1–h3 Cormorant), `.container`, `.section`, `.btn`/`.btn--outline`/`.btn--whatsapp`, `.eyebrow`, `.chip`, foco visible (`:focus-visible` ámbar), `scroll-behavior: smooth` + `scroll-margin-top` para el header sticky, `prefers-reduced-motion`. — listo cuando: la página en blanco ya muestra fondo crema y fuentes cargadas.
-- [x] T4 [coder] Header, Hero, HandmadeValues (+ CSS Modules). Menú mobile con botón accesible (`aria-expanded`), se cierra al elegir un link. — depende de T1, T3 — listo cuando: se ve bien a 360px y 1280px.
-- [x] T5 [coder] Catalog + CategoryFilter + ProductCard. Filtro con `useMemo`; contador "N productos". — depende de T2, T3 — listo cuando: filtrar por cada categoría muestra la cantidad correcta (collares 7, straps 7, llaveros 2, pulseras 1, recuerdos 1).
-- [x] T6 [coder] ProductModal con `<dialog>` controlado desde Catalog (`useRef` + `useEffect` llamando `showModal()/close()`, escuchar evento `close`). Bloquear scroll del body mientras está abierto. Botones WhatsApp (mensaje con nombre del producto) e Instagram; si `WHATSAPP_NUMBER` está vacío, el link igual funciona (`wa.me/?text=`) y queda `// TODO` en config. — depende de T5 — listo cuando: abre/cierra con click, Esc, × y backdrop; foco vuelve a la card.
-- [x] T7 [coder] Stones (StoneCard), Contact, Footer y armado final en `App.jsx` (orden: Header, main[Hero, HandmadeValues, Catalog, Stones, Contact], Footer). — depende de T2, T3 — listo cuando: los links del nav hacen scroll a cada sección.
-- [x] T8 [coder] Verificación: `npm run build` y `npm run lint` sin errores; revisar en `npm run preview` a 360/768/1280px; sin overflow horizontal; imágenes con alt; contraste de texto ámbar sobre crema OK (usar `--color-amber-dark` para texto). Anotar en Registro lo que quede pendiente. — depende de T4–T7.
-- [x] T9 [helper] Reescribir `README.md` en español: qué es, `npm install` / `npm run dev` / `npm run build`, dónde editar productos (`src/data/products.js`), piedras y contacto (`src/config/contact.js`, placeholders TODO), nota de próximas etapas (Supabase, Vercel). — listo cuando: README sin texto del template.
+**Paso 1 (en paralelo tras T10; cada tarea toca solo sus archivos):**
+- [x] T11 [coder] Quiz completo según Decisiones. — archivos: `src/data/quiz.js` (nuevo), `src/data/index.js` (agregar `getQuiz()` y `getProductsByStone(id)`), `src/components/Quiz/Quiz.jsx` + `Quiz.module.css` — listo cuando: cada respuesta de P1 da su piedra correspondiente; el resultado muestra nombre, tagline, `meaning`, imagen de la piedra y sus piezas; "Ver pieza" abre el modal y el foco vuelve al botón al cerrar; todo usable solo con teclado.
+- [x] T12 [coder] Lista de consulta: `FavoriteButton` (botón corazón con `aria-pressed` y `aria-label` "Agregar/Quitar {nombre} de tu lista de consulta", SVG inline, mínimo 44x44px) en ProductCard (sobre la imagen, arriba a la derecha) y en ProductModal; botón contador en Header ("♡ N", `aria-label="Lista de consulta, N piezas"`, abre el drawer); `FavoritesDrawer` (lista con miniatura + nombre + botón Quitar, estado vacío con link a `#catalogo`, "Vaciar lista", "Consultar por Instagram" con copia + toast, "Consultar por WhatsApp" con `whatsappLink(consultaMessage(items))` solo si `hasWhatsapp`); `Toast`; `src/utils/clipboard.js`. En ProductModal mostrar el botón WhatsApp solo si `hasWhatsapp`. — archivos: `src/components/FavoriteButton/*`, `src/components/FavoritesDrawer/*`, `src/components/Toast/*`, `src/utils/clipboard.js`, `src/components/ProductCard/*`, `src/components/ProductModal/*`, `src/components/Header/*` — listo cuando: agregar/quitar desde card y modal se refleja en el contador y persiste al recargar; el drawer cierra con Esc/×/backdrop y devuelve el foco al contador; el mensaje copiado tiene la lista; el toast se lee con lector de pantalla.
+- [x] T13 [helper] Vista previa al compartir: generar `public/og-image.jpg` 1200x630 con ffmpeg (fondo `#F7F2EA`, logo `public/images/brand/logo.jpg` centrado escalado a ~420px de alto; ej. `ffmpeg -f lavfi -i color=c=0xF7F2EA:s=1200x630 -i public/images/brand/logo.jpg -filter_complex "[1]scale=-1:420[l];[0][l]overlay=(W-w)/2:(H-h)/2" -frames:v 1 -q:v 3 public/og-image.jpg`). En `index.html`: `og:type=website`, `og:site_name`, `og:title` ("CAMELLIA accesorios · Hecho a mano"), `og:description` (incluir "Hechos a mano en Campo Quijano, Salta" y piedras naturales; también actualizar `<meta name="description">` igual), `og:url=https://camellia-accesorios.vercel.app/`, `og:image=https://camellia-accesorios.vercel.app/og-image.jpg`, `og:image:width/height/alt`, `og:locale=es_AR`, `twitter:card=summary_large_image`, `twitter:title/description/image`. — archivos: `index.html`, `public/og-image.jpg` — listo cuando: el archivo existe y mide 1200x630 (`ffprobe`), build pasa, y en el Registro se anota qué imagen se usó.
+- [x] T14 [helper] Lema y ubicación: en Hero agregar el lema "Donde el arte y la esencia natural se encuentran." (serif itálica, debajo del h1 o como eyebrow, sin romper el layout); en Contact agregar "Hecho a mano en Campo Quijano, Salta" y "Los pedidos y encargos se hacen por mensaje directo en Instagram"; botón Instagram pasa a ser el principal (`btn`) y WhatsApp (`btn--whatsapp`) solo si `hasWhatsapp`; en Footer agregar lema + "Campo Quijano, Salta" y el mismo condicional de WhatsApp. — archivos: `src/components/Hero/*`, `src/components/Contact/*`, `src/components/Footer/*` — depende de T10 (Footer) — listo cuando: build/lint pasan y no hay botones de WhatsApp visibles con `WHATSAPP_NUMBER = ''`.
+- [x] T15 [helper] Cuidados y FAQ (#faq): `src/data/faq.js` con `care` (array `{ id, title, text }`) y `faq` (array `{ id, question, answer }`); `Care.jsx` renderiza dos bloques ("Cuidados de tu pieza" y "Preguntas frecuentes") con `<details>`/`<summary>` (marcador propio con `::after` +/−, `summary` con foco visible, sin JS). Cuidados (verdaderos y genéricos): tanza elástica: no estirarla de más al ponértela, enrollarla sobre la mano; sacártela para bañarte, nadar o hacer deporte; evitar perfumes y cremas sobre las piedras; guardar cada pieza por separado; limpiar con paño seco; las piedras naturales varían en color y forma, cada pieza es única. FAQ: ¿Cómo hago un pedido? (por MD en Instagram @camelliaa444); ¿Hacen piezas personalizadas? (sí, contanos qué piedras y qué tipo de pieza querés por MD); ¿Hacen envíos? / ¿Cuánto tarda? / ¿Cómo se paga? / ¿Qué medidas tienen? → "Consultanos por Instagram y te contamos." Agregar `// TODO: completar envíos, tiempos, formas de pago y medidas con la dueña.` en `faq.js`. — archivos: `src/data/faq.js`, `src/components/Care/*` — listo cuando: los acordeones abren con Enter/Espacio, no hay datos inventados, build/lint pasan.
+- [x] T16 [helper] Botón flotante de Instagram: `<a>` fijo abajo a la derecha (`right/bottom: max(16px, env(safe-area-inset-*))`), círculo 56px en mobile / 48px desde 1024px, fondo `--color-black` o ámbar oscuro, ícono SVG inline de Instagram con `aria-hidden`, `aria-label="Escribinos por Instagram (se abre en otra pestaña)"`, `target="_blank" rel="noopener noreferrer"`, z-index 40, sombra `--shadow-soft`, foco visible; transición solo con `prefers-reduced-motion: no-preference`. Agregar `padding-bottom` extra al footer en mobile (`Footer.module.css`). — archivos: `src/components/FloatingInstagram/*`, `src/components/Footer/Footer.module.css` — **hacer después de T14** (mismo agente, comparte Footer) — listo cuando: no tapa el contador del header ni contenido del footer a 360px; con el modal o el drawer abiertos queda debajo (top layer).
 
-Paralelismo: T1, T2 y T3 son independientes. T4, T5 y T7 pueden hacerse en cualquier orden tras T1–T3. T6 después de T5. T9 en cualquier momento. T8 al final. No hacer commit salvo que el usuario lo pida.
+**Paso 2 (al final):**
+- [x] T17 [coder] Verificación: `npm run build` y `npm run lint` sin errores ni warnings nuevos; recorrer con teclado quiz → ver pieza → ♡ → drawer → consultar; probar a 360/768/1280px sin overflow horizontal; `prefers-reduced-motion` respetado; `localStorage` con datos corruptos no rompe la app. Anotar pendientes. — depende de T11–T16.
+- [x] T18 [helper] Actualizar `README.md`: nuevas secciones, dónde editar el quiz (`src/data/quiz.js`), cuidados/FAQ (`src/data/faq.js`, TODO con la dueña), `og-image.jpg`, `hasWhatsapp`. — puede hacerse en paralelo con T17.
+
+Paralelismo: T10 primero (solo coder). Después: coder hace T11 y T12 (en cualquier orden o en dos instancias: no comparten archivos; T11 toca `src/data/index.js`, T12 no). Helper en paralelo: T13 → T14 → T15 → T16 (T13 y T15 no dependen de T10 en archivos y pueden arrancar ya; T14 y T16 tocan Footer, que T10 modifica, así que van después de T10 y T16 después de T14). T17 y T18 al final. No hacer commit salvo que el usuario lo pida.
 
 # Registro
-<!-- coder y helper añaden aquí sus notas: "T1 hecha: ...", "T2 bloqueada: ..." -->
-- T1 hecha: index.html reescrito (lang es, title, description, theme-color, favicon logo.jpg, preconnect + Google Fonts). Borrados src/App.css, src/assets/ (hero.png, react.svg, vite.svg), public/icons.svg, public/favicon.svg. No toqué App.jsx, main.jsx ni index.css.
-- T1 pendiente para coder: src/App.jsx todavía importa './assets/hero.png', './assets/react.svg', './assets/vite.svg' y './App.css' (ya borrados), así que `npm run build` FALLA hasta reescribir App.jsx. Al hacerlo, dejar `App` mínimo (o el armado final de T7) sin esos imports ni `/icons.svg`, y quitar el import de App.css. Tampoco existe ya `src/assets/`.
-- T9 hecha: README.md reescrito en español (qué es, comandos, dónde editar productos/piedras/contacto con TODO, estructura, próximas etapas Supabase y Vercel).
-T2 hecha: src/data/{categories,stones,products,index}.js, src/config/contact.js, src/utils/format.js; 18 productos verificados con node. Actualizado con campo `charm` (dije) y 'Separadores plateados' en materiales de los productos indicados por la dueña.
-T3 hecha: src/index.css (tokens, reset, tipografía, utilidades, foco visible, reduced-motion).
-T4 hecha: Header (menú mobile aria-expanded), Hero, HandmadeValues.
-T5 hecha: Catalog, CategoryFilter, ProductCard (muestra "Dije: ...").
-T6 hecha: ProductModal con dialog nativo (Esc, x, backdrop, scroll lock, muestra dije, botones WhatsApp/Instagram).
-T7 hecha: Stones, StoneCard, Contact, Footer (con botones WhatsApp/Instagram), App.jsx.
-T8 hecha: build y lint OK. Pendiente: revisión visual en preview a 360/768/1280px no realizada; WHATSAPP_NUMBER e INSTAGRAM_USER son placeholders TODO. Template ya limpiado por T1.
+<!-- coder y helper añaden aquí sus notas: "T10 hecha: ...", "T11 bloqueada: ..." -->
+- T13 hecha: `public/og-image.jpg` generada con ffmpeg (ruta completa, no está en PATH), 1200x630 verificado con ffprobe; fondo #F7F2EA + logo `public/images/brand/logo.jpg` a 420px de alto. Imagen de OG = `og-image.jpg` (no se usó el fallback). Meta OG/Twitter y `<meta name="description">` actualizados en `index.html`. Observación: el logo.jpg tiene fondo negro cuadrado, se ve como recuadro oscuro sobre el crema; conviene un PNG transparente o un logo con fondo crema (decisión de la dueña/planner).
+- T15 hecha: `src/data/faq.js` (care y faq, con TODO de envíos/tiempos/pagos/medidas). `Care.jsx` estaba como stub de T10 y lo reemplacé por el componente completo (id="faq", dos bloques con `<details>`); nuevo `Care.module.css`. Respuestas genéricas "Consultanos por MD en Instagram (@camelliaa444) y te contamos." No toqué App.jsx, Header ni Footer. Coder: no sobrescribir Care.jsx con el stub.
+- Verificación: `npm run build` OK y `npm run lint` exit 0 (con el estado actual del coder).
+T10 hecha: contextos ProductModal/Favorites (src/context, src/hooks), modal global movido de Catalog al provider (foco vuelve al opener), hasWhatsapp + consultaMessage en contact.js, stubs Quiz/Care(vacio, sin contenido)/FavoritesDrawer/FloatingInstagram montados en App, links Tu piedra y Cuidados en Header y Footer. Build y lint OK.
+T11 hecha: src/data/quiz.js, getQuiz/getProductsByStone en data/index.js, Quiz.jsx + Quiz.module.css (radios en fieldset/legend, foco al titulo del resultado, "Ver pieza" abre el modal global). Build y lint OK; no probado en navegador.
+T12 hecha: FavoriteButton (card, modal), contador en Header, FavoritesDrawer (dialog, toast dentro, foco vuelve al contador), Toast, utils/clipboard.js, WhatsApp del modal condicionado a hasWhatsapp. Build y lint OK; no probado en navegador. Pendiente de T14: botones WhatsApp de Contact y Footer siguen sin condicional.
+T18 hecha: README.md reescrito con secciones del sitio, quiz (src/data/quiz.js), lista de consulta (localStorage), cuidados/FAQ (src/data/faq.js con TODO para la dueña), og-image.jpg e index.html, botón flotante de Instagram, WhatsApp condicional a hasWhatsapp, datos de marca (@camelliaa444, Campo Quijano, Salta, pedidos por MD) y deploy en Vercel (push a main). Describe T14 y T16 como están planeados: revisar al cerrar esas tareas. Observación: el README dice que INSTAGRAM_USER ya no es de prueba (contact.js ya dice "Instagram del emprendimiento"). No se hicieron commits.
+T14 hecha (por coder): lema en Hero (`.motto`) y Footer; "Campo Quijano, Salta" en Contact (con "pedidos y encargos por MD en Instagram") y Footer; botones WhatsApp de Contact y Footer solo si `hasWhatsapp`; Instagram pasa a `btn` principal ("Encargos por MD en Instagram" / "Encargos por MD"). Build y lint OK.
+T16 hecha: `FloatingInstagram.jsx` + `.module.css` (fixed, z 40, 56px/48px desde 1024px, aria-label segun plan, transicion solo en no-preference); Footer con `padding-bottom` +72px bajo 1024px. Esta en capa inferior al top layer, asi que no tapa los cierres del modal/drawer; esta abajo a la derecha, el contador va arriba en el header.
+Quiz arreglado: antes P1 (peso 2) siempre ganaba a P2 (peso 1). Ahora cada opcion de P1/P2 tiene `scores` en `src/data/quiz.js` (2 a la principal + 1 a dos afines; P1: vecinas del anillo amor-calma-intuicion-proteccion-energia-prosperidad; P2: las dos siguientes) y `computeIntention(answers)` (exportada de quiz.js, usada por Quiz.jsx) suma y desempata de forma determinista: principal de P1, luego principal de P2, luego orden de `intentions`. Verificado con script node sobre las 36 combinaciones P1xP2: distribucion cuarzo-rosa 6, ojo-de-tigre 6, amatista 6, citrino 6, coral-rojo 6, lapislazuli 6; P2 cambia el resultado respecto a P1 en 6 de 36 combinaciones (1 por cada opcion de P1: con la opcion "siguiente" del anillo gana P2). El resto mantiene la piedra de P1 (P2 solo desempata/refuerza).
+T17 hecha (revision de codigo, sin navegador): build y lint OK sin warnings. Revisado: modal y drawer usan `<dialog>` + `showModal()` (foco atrapado, Esc, aria-labelledby, foco devuelto al opener, scroll bloqueado); quiz con fieldset/legend/radios nativos, foco al legend y al titulo del resultado; Toast `role=status` dentro del drawer; localStorage corrupto (JSON invalido, no-array, ids inexistentes, getItem/setItem que lanzan) manejado con try/catch y filtro; `prefers-reduced-motion` global en index.css y animaciones del drawer/FAB en no-preference. Pendientes: no se probo visualmente a 360/768/1280px ni con lector de pantalla; el link "Ver significado" del modal cierra el dialog y devuelve el foco a la card antes de saltar a #piedras; el logo.jpg tiene fondo negro (ver T13); WHATSAPP_NUMBER sigue vacio.

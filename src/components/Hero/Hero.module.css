@@ -23,6 +23,14 @@
   color: var(--color-amber-dark);
 }
 
+.motto {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.3rem;
+  color: var(--color-amber-dark);
+  margin-top: calc(var(--space-2) * -1);
+}
+
 .lead {
   max-width: 34rem;
   font-size: 1.1rem;

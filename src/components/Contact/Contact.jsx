@@ -1,4 +1,4 @@
-import { instagramUrl, whatsappLink } from '../../config/contact.js'
+import { hasWhatsapp, instagramUrl, whatsappLink } from '../../config/contact.js'
 import styles from './Contact.module.css'
 
 function Contact() {
@@ -13,23 +13,29 @@ function Contact() {
           Consultanos por precios, colores o combinaciones. También podés pedir
           tu accesorio a medida con las piedras que más te gusten.
         </p>
+        <p className={styles.text}>
+          Hecho a mano en Campo Quijano, Salta. Los pedidos y encargos se hacen
+          por mensaje directo (MD) en Instagram.
+        </p>
         <div className={styles.actions}>
           <a
-            className="btn btn--whatsapp"
-            href={whatsappLink('Hola! Quiero hacer una consulta sobre sus accesorios.')}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Escribinos por WhatsApp
-          </a>
-          <a
-            className="btn btn--outline"
+            className="btn"
             href={instagramUrl}
             target="_blank"
             rel="noopener noreferrer"
           >
-            Seguinos en Instagram
+            Encargos por MD en Instagram
           </a>
+          {hasWhatsapp && (
+            <a
+              className="btn btn--whatsapp"
+              href={whatsappLink('Hola! Quiero hacer una consulta sobre sus accesorios.')}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Escribinos por WhatsApp
+            </a>
+          )}
         </div>
       </div>
     </section>

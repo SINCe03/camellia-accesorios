@@ -11,3 +11,10 @@ export const whatsappLink = (mensaje = '') =>
 
 export const productMessage = (nombre) =>
   `Hola! Me interesa el ${nombre}. ¿Me pasás el precio?`
+
+export const hasWhatsapp = WHATSAPP_NUMBER.trim() !== ''
+
+export const consultaMessage = (items) =>
+  `Hola! Quiero consultar por estas piezas de CAMELLIA:\n${items
+    .map((p) => `- ${p.name}`)
+    .join('\n')}\n¿Me pasás precios y disponibilidad?`
