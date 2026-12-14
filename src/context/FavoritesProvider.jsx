@@ -1,17 +1,14 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { getProducts } from '../data/index.js'
 import { FavoritesContext } from './FavoritesContext.js'
+import { parseStoredIds } from '../utils/favoritesStorage.js'
 
 const STORAGE_KEY = 'camellia:consulta'
 
 function readStored() {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY)
-    if (!raw) return []
-    const parsed = JSON.parse(raw)
-    if (!Array.isArray(parsed)) return []
-    const valid = new Set(getProducts().map((p) => p.id))
-    return [...new Set(parsed)].filter((id) => typeof id === 'string' && valid.has(id))
+    return parseStoredIds(raw, getProducts().map((p) => p.id))
   } catch {
     return []
   }
