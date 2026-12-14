@@ -4,7 +4,7 @@ Web de una sola página para **CAMELLIA accesorios**, un emprendimiento de acces
 
 - **Ubicación:** Campo Quijano, Salta (Argentina).
 - **Instagram:** [@camelliaa444](https://instagram.com/camelliaa444). Los pedidos y encargos se hacen **por mensaje directo (MD)** en Instagram. También se hacen piezas personalizadas.
-- **Sitio publicado:** https://camellia-accesorios.vercel.app
+- **Sitio publicado:** https://camellia-accesorios.emad15ch.workers.dev
 - **Repositorio:** https://github.com/SINCe03/camellia-accesorios
 
 No tiene backend: todo el contenido vive en archivos del proyecto. Está hecha con Vite y React 19, sin router (las secciones se navegan con anclas).
@@ -79,7 +79,7 @@ La sección **Cuidados** (`#faq`) tiene dos bloques desplegables ("Cuidados de t
 Cuando alguien comparte el link en WhatsApp, Instagram o redes, aparece una imagen de vista previa con el título y la descripción de la marca.
 
 - La imagen es `public/og-image.jpg` (1200 x 630 px, fondo crema con el logo centrado).
-- Los metadatos (`og:*`, `twitter:*` y `<meta name="description">`) están en `index.html`. Las URLs apuntan a `https://camellia-accesorios.vercel.app/`. Si cambia el dominio, actualizarlas ahí.
+- Los metadatos (`og:*`, `twitter:*` y `<meta name="description">`) están en `index.html`. Las URLs apuntan a `https://camellia-accesorios.emad15ch.workers.dev/`. Si cambia el dominio, actualizarlas ahí.
 
 Si se cambia el logo, hay que regenerar `public/og-image.jpg`. Para regenerarla se usa ffmpeg (no es una dependencia del proyecto): el logo `public/images/brand/logo.jpg` se escala a unos 420 px de alto y se centra sobre un fondo de color `#F7F2EA`.
 
@@ -134,8 +134,9 @@ public/
 
 ## Deploy
 
-El sitio se publica en **Vercel**: https://camellia-accesorios.vercel.app
+El sitio se publica en **Cloudflare Workers** (plan gratis, permite uso comercial): https://camellia-accesorios.emad15ch.workers.dev
 
+- La configuración está en `wrangler.jsonc` (sirve la carpeta `dist`). En Cloudflare: Build command `npm run build`, Deploy command `npx wrangler deploy`.
 - El proyecto está conectado al repositorio https://github.com/SINCe03/camellia-accesorios.
 - **Cada push a la rama `main` publica una nueva versión automáticamente.** No hace falta subir nada a mano.
 - El comando de build es `npm run build` y la carpeta de salida es `dist`.
