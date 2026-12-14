@@ -14,8 +14,8 @@ function Stones() {
             Significado de las piedras
           </h2>
           <p className={styles.intro}>
-            Cada piedra tiene su historia. Conocé qué representa cada una y
-            elegí la que más resuene con vos.
+            Estos significados vienen de la tradición popular. Conocé qué
+            representa cada piedra y elegí la que más resuene con vos.
           </p>
         </header>
         <div className={styles.grid}>

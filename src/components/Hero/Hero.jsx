@@ -26,7 +26,7 @@ function Hero() {
         </div>
         <div className={styles.media}>
           <img
-            src="/images/productos/strap-cuarzo-rosa-mono.jpg"
+            src="/images/productos/strap-cuarzo-rosa-mono.webp"
             alt="Strap de escallas de cuarzo rosa con corazones, estrella y moño plateado"
             width="800"
             height="1000"

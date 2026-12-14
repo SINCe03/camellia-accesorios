@@ -2,7 +2,7 @@ import styles from './StoneCard.module.css'
 
 function StoneCard({ stone }) {
   return (
-    <article className={styles.card}>
+    <article id={`piedra-${stone.id}`} className={styles.card}>
       <img
         src={stone.image}
         alt={`Piedra ${stone.name}`}

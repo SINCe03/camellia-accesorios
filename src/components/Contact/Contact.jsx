@@ -14,8 +14,9 @@ function Contact() {
           tu accesorio a medida con las piedras que más te gusten.
         </p>
         <p className={styles.text}>
-          Hecho a mano en Campo Quijano, Salta. Los pedidos y encargos se hacen
-          por mensaje directo (MD) en Instagram.
+          Somos un emprendimiento pequeño de Campo Quijano, Salta. Tomamos los
+          pedidos por mensaje directo (MD) en Instagram, entregamos en persona
+          y podés pagar en efectivo o por transferencia.
         </p>
         <div className={styles.actions}>
           <a

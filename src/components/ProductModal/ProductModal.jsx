@@ -1,6 +1,7 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { getStoneById } from '../../data/index.js'
 import { formatPrice } from '../../utils/format.js'
+import { copyText } from '../../utils/clipboard.js'
 import FavoriteButton from '../FavoriteButton/FavoriteButton.jsx'
 import { hasWhatsapp, instagramUrl, productMessage, whatsappLink } from '../../config/contact.js'
 import styles from './ProductModal.module.css'
@@ -8,6 +9,7 @@ import styles from './ProductModal.module.css'
 function ProductModal({ product, onClose }) {
   const dialogRef = useRef(null)
   const shown = product
+  const [copy, setCopy] = useState({ id: null, text: '' })
 
   useEffect(() => {
     const dialog = dialogRef.current
@@ -31,6 +33,31 @@ function ProductModal({ product, onClose }) {
 
   const handleBackdrop = (e) => {
     if (e.target === dialogRef.current) dialogRef.current.close()
+  }
+
+  // Sin preventDefault ni await: el enlace se abre igual y el bloqueador de popups no interviene.
+  const handleInstagram = () => {
+    const { id, name } = shown
+    copyText(productMessage(name)).then((ok) =>
+      setCopy({
+        id,
+        text: ok
+          ? 'Mensaje copiado, pegalo en el chat.'
+          : `No pudimos copiar el mensaje. Contanos que te interesa: ${name}.`,
+      }),
+    )
+  }
+
+  // Al cerrar, el foco vuelve a la card y arrastra el scroll: hay que ir a la piedra después del evento close.
+  const handleStone = (e, stoneId) => {
+    e.preventDefault()
+    const dialog = dialogRef.current
+    dialog.addEventListener(
+      'close',
+      () => requestAnimationFrame(() => document.getElementById(`piedra-${stoneId}`)?.scrollIntoView()),
+      { once: true },
+    )
+    dialog.close()
   }
 
   const stones = shown ? shown.stones.map(getStoneById).filter(Boolean) : []
@@ -66,6 +93,33 @@ function ProductModal({ product, onClose }) {
             <p className={styles.price}>{formatPrice(shown.price)}</p>
             <p>{shown.description}</p>
 
+            <div className={styles.actions}>
+              <a
+                className="btn"
+                href={instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={handleInstagram}
+              >
+                Consultar por esta pieza
+              </a>
+              {hasWhatsapp && (
+                <a
+                  className="btn btn--whatsapp"
+                  href={whatsappLink(productMessage(shown.name))}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Consultar por WhatsApp
+                </a>
+              )}
+              <p className={styles.hint} role="status">
+                {copy.id === shown.id
+                  ? copy.text
+                  : 'Se abre Instagram y te copiamos el mensaje: solo tenés que pegarlo en el chat.'}
+              </p>
+            </div>
+
             {stones.length > 0 && (
               <div className={styles.block}>
                 <span className="eyebrow">Piedras</span>
@@ -74,8 +128,8 @@ function ProductModal({ product, onClose }) {
                     <li key={s.id}>
                       <strong>{s.name}</strong> · {s.tagline}{' '}
                       <a
-                        href="#piedras"
-                        onClick={() => dialogRef.current.close()}
+                        href={`#piedra-${s.id}`}
+                        onClick={(e) => handleStone(e, s.id)}
                         className={styles.link}
                       >
                         Ver significado
@@ -104,30 +158,11 @@ function ProductModal({ product, onClose }) {
               </div>
             )}
 
-            <p className={styles.note}>
-              Escallas de piedra natural · mosquetón · tanza elástica
-            </p>
-
-            <div className={styles.actions}>
-              {hasWhatsapp && (
-                <a
-                  className="btn btn--whatsapp"
-                  href={whatsappLink(productMessage(shown.name))}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Consultar por WhatsApp
-                </a>
-              )}
-              <a
-                className="btn btn--outline"
-                href={instagramUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Instagram
-              </a>
-            </div>
+            {stones.length > 0 && (
+              <p className={styles.note}>
+                Escallas de piedra natural · mosquetón · tanza elástica
+              </p>
+            )}
           </div>
         </div>
       )}

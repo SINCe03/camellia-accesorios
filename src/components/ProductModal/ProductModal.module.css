@@ -45,6 +45,7 @@
   aspect-ratio: 4 / 5;
   max-height: 55dvh;
   object-fit: cover;
+  background: var(--color-linen);
 }
 
 .info {
@@ -87,6 +88,12 @@
   padding: var(--space-3) var(--space-4);
   border-radius: var(--radius);
   background: var(--color-linen);
+  font-size: 0.85rem;
+  color: var(--color-ink-soft);
+}
+
+.hint {
+  flex-basis: 100%;
   font-size: 0.85rem;
   color: var(--color-ink-soft);
 }

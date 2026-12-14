@@ -47,6 +47,17 @@
   color: var(--color-amber-dark);
 }
 
+@media (max-width: 767px) {
+  .name {
+    line-height: 1;
+  }
+
+  .name small {
+    display: block;
+    margin-top: 2px;
+  }
+}
+
 .toggle {
   display: grid;
   place-items: center;
@@ -197,7 +208,9 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
   min-width: 44px;
+  white-space: nowrap;
   height: 44px;
   padding: 0 var(--space-3);
   border: 1.5px solid var(--color-amber-dark);

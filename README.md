@@ -72,7 +72,7 @@ La sección **Cuidados** (`#faq`) tiene dos bloques desplegables ("Cuidados de t
 - `care`: lista de `{ id, title, text }` con los cuidados de las piezas (tanza elástica, agua y deporte, perfumes, limpieza, etc.).
 - `faq`: lista de `{ id, question, answer }` con las preguntas frecuentes.
 
-> **TODO (con la dueña):** completar en `src/data/faq.js` los datos de **envíos, tiempos de entrega, formas de pago y medidas**. Hasta que la dueña los confirme, las respuestas remiten a consultar por MD de Instagram. No agregar estos datos sin confirmarlos.
+> Confirmado por la dueña: entregas en persona y pago en efectivo o por transferencia. **TODO:** completar en `src/data/faq.js` los **tiempos y medidas**. No agregar estos datos sin confirmarlos.
 
 ### Vista previa al compartir (og-image)
 
@@ -101,7 +101,7 @@ La variable `hasWhatsapp` se calcula sola a partir de ese valor. No hace falta t
 
 ## Dónde editar
 
-- **Productos**: `src/data/products.js`. Cada producto tiene `id` (igual al nombre de su imagen en `public/images/productos/`), nombre, categoría, piedras, materiales, descripción, imagen y precio. Un precio `null` muestra "Consultar precio". No inventar precios: si no están confirmados, dejar `null`.
+- **Productos**: `src/data/products.js`. Cada producto tiene `id` (igual al nombre de su imagen en `public/images/productos/`), nombre, categoría, piedras, materiales, descripción, imagen y precio. Un precio `null` muestra "Consultar precio". No inventar precios: si no están confirmados, dejar `null`. Las fotos van en WebP de 720 px de ancho: `ffmpeg -i foto.jpg -vf "scale=720:-2,hqdn3d=2" -c:v libwebp -quality 55 id.webp`.
 - **Categorías**: `src/data/categories.js`.
 - **Piedras y su significado**: `src/data/stones.js`. Las imágenes van en `public/images/info/`.
 - **Quiz**: `src/data/quiz.js` (ver arriba).
@@ -145,4 +145,4 @@ El sitio se publica en **Cloudflare Workers** (plan gratis, permite uso comercia
 ## Próximas etapas
 
 - **Supabase**: los componentes leen los datos solo desde `src/data/index.js`. Para migrar a una base de datos, ese archivo es el único que debería cambiar.
-- **Datos pendientes con la dueña**: envíos, tiempos, formas de pago y medidas (en `src/data/faq.js`), y el número de WhatsApp (en `src/config/contact.js`).
+- **Datos pendientes con la dueña**: tiempos y medidas (en `src/data/faq.js`), y el número de WhatsApp (en `src/config/contact.js`).

@@ -1,4 +1,4 @@
-const img = (id) => `/images/productos/${id}.jpg`
+const img = (id) => `/images/productos/${id}.webp`
 
 export const products = [
   {

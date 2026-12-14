@@ -4,8 +4,8 @@ export const stones = [
     name: 'Lapislázuli',
     tagline: 'Sabiduría y verdad',
     meaning:
-      'Piedra de la sabiduría y la verdad. Estimula la mente, promueve la comunicación clara y fortalece la intuición. Ayuda a controlar los nervios y a sentirnos seguros y protegidos.',
-    image: '/images/info/lapislazuli.jpg',
+      'Piedra de la sabiduría y la verdad. Estimula la mente, promueve la comunicación clara y fortalece la intuición. Se dice que acompaña a sentirnos más seguros y protegidos.',
+    image: '/images/info/lapislazuli.webp',
     color: 'var(--pastel-celeste)',
   },
   {
@@ -14,7 +14,7 @@ export const stones = [
     tagline: 'Fuerza y protección',
     meaning:
       'Piedra de la revitalización, la fuerza y la protección. Renueva la energía vital, ayuda a encontrar la fuerza interior y desvía las energías negativas del ambiente.',
-    image: '/images/info/coral-rojo.jpg',
+    image: '/images/info/coral-rojo.webp',
     color: 'var(--pastel-rosa)',
   },
   {
@@ -23,7 +23,7 @@ export const stones = [
     tagline: 'Protección y equilibrio',
     meaning:
       'Piedra de la protección, la percepción y el equilibrio. Protege la energía, limpia las vibraciones negativas y ayuda a resolver situaciones removiendo obstáculos.',
-    image: '/images/info/ojo-de-tigre.jpg',
+    image: '/images/info/ojo-de-tigre.webp',
     color: 'var(--pastel-miel)',
   },
   {
@@ -32,7 +32,7 @@ export const stones = [
     tagline: 'Amor y calma interior',
     meaning:
       'Piedra del amor, la calma interior y el perdón. Ayuda a encontrar la paz interior, la aceptación y el amor incondicional, incluido hacia nosotros mismos. Ayuda al amor propio y libera emociones no expresadas.',
-    image: '/images/info/cuarzo-rosa.jpg',
+    image: '/images/info/cuarzo-rosa.webp',
     color: 'var(--pastel-rosa)',
   },
   {
@@ -40,8 +40,8 @@ export const stones = [
     name: 'Amatista',
     tagline: 'Equilibrio e intuición',
     meaning:
-      'Transforma la energía negativa en positiva purificando el ambiente. Equilibra el estado de ánimo, relaja; es un tranquilizante natural y mejora la intuición.',
-    image: '/images/info/amatista.jpg',
+      'Piedra del equilibrio y la intuición. Se dice que transforma la energía negativa en positiva y que purifica el ambiente. Muchas personas la eligen para sus momentos de calma.',
+    image: '/images/info/amatista.webp',
     color: 'var(--pastel-lavanda)',
   },
   {
@@ -50,7 +50,7 @@ export const stones = [
     tagline: 'Prosperidad y alegría',
     meaning:
       'Piedra de la prosperidad, el éxito y la energía vital. Ayuda a canalizar y enfocar los deseos, fomentar la alegría y energizar cuerpo y mente.',
-    image: '/images/info/citrino.jpg',
+    image: '/images/info/citrino.webp',
     color: 'var(--pastel-miel)',
   },
 ]

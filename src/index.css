@@ -67,6 +67,11 @@ svg {
   max-width: 100%;
 }
 
+/* Sin esto, el atributo height del HTML fija el alto y anula aspect-ratio. */
+img {
+  height: auto;
+}
+
 button,
 input {
   font: inherit;

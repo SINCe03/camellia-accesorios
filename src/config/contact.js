@@ -10,7 +10,7 @@ export const whatsappLink = (mensaje = '') =>
   `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(mensaje)}`
 
 export const productMessage = (nombre) =>
-  `Hola! Me interesa el ${nombre}. ¿Me pasás el precio?`
+  `Hola! Me interesa esta pieza de CAMELLIA: ${nombre}. ¿Me pasás el precio?`
 
 export const hasWhatsapp = WHATSAPP_NUMBER.trim() !== ''
 
